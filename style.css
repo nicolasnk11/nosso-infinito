@@ -1,0 +1,216 @@
+
+:root {
+    --bg-color: #fdfaf7;
+    --text-primary: #4a4a4a;
+    --accent: #d4a373;
+    --white: #ffffff;
+    --transition: all 0.4s ease;
+}
+
+body.dark-mode {
+    --bg-color: #1a1a2e;
+    --text-primary: #e0e0e0;
+    --white: #16213e;
+    --accent: #e94560;
+}
+
+* { 
+    box-sizing: border-box; 
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Montserrat', sans-serif;
+    transition: var(--transition);
+    overflow-x: hidden;
+    width: 100%;
+}
+
+/* Barra de Progresso */
+#progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: var(--accent);
+    z-index: 2000;
+}
+
+section {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 20px;
+    position: relative;
+}
+
+.title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* Glassmorphism unificado */
+.photo-card, .map-container, .reasons-card, .music-card {
+    background: rgba(255, 255, 255, 0.6) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
+    border-radius: 25px;
+    transition: var(--transition);
+}
+
+body.dark-mode .photo-card, 
+body.dark-mode .map-container, 
+body.dark-mode .reasons-card, 
+body.dark-mode .music-card {
+    background: rgba(22, 33, 62, 0.7) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Cards específicos com largura garantida */
+.reasons-card, .music-card {
+    width: 100%;
+    max-width: 380px; /* Largura ideal para o card não ficar estreito */
+    min-height: 300px;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: var(--white);
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+}
+
+/* Contador */
+#timer { 
+    display: flex; 
+    gap: 10px; 
+    margin: 20px 0;
+    justify-content: center;
+}
+
+.time-block {
+    background: var(--white);
+    padding: 12px;
+    border-radius: 15px;
+    min-width: 75px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.time-block span { font-size: 1.6rem; font-weight: 600; display: block; color: var(--accent); }
+.time-block p { font-size: 0.6rem; text-transform: uppercase; margin: 0; font-weight: 400; }
+
+/* Galeria */
+.photo-slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 20px;
+    width: 100vw;
+    padding: 20px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.photo-slider::-webkit-scrollbar { display: none; }
+
+.photo-card {
+    flex: 0 0 82%;
+    max-width: 320px;
+    scroll-snap-align: center;
+    padding: 12px;
+}
+
+.photo-card img {
+    width: 100%;
+    height: auto;
+    max-height: 45vh;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.photo-card p {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* Botões */
+#new-reason-btn, #reveal-music {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 15px rgba(212, 163, 115, 0.3);
+}
+
+/* Mapa */
+.map-container { width: 100%; max-width: 450px; padding: 10px; }
+.map-details { padding: 15px; }
+.map-details p { margin: 5px 0; font-weight: 600; font-size: 0.95rem; }
+.map-details .coords { font-weight: 300; font-size: 0.75rem; opacity: 0.7; }
+
+iframe { 
+    border-radius: 18px;
+    filter: grayscale(0.2) contrast(1.1) sepia(0.1); 
+    width: 100%;
+}
+
+/* Declaração e Coração */
+#heart-btn {
+    margin-top: 35px;
+    background: none;
+    border: 2px solid var(--accent);
+    padding: 12px 30px;
+    color: var(--accent);
+    border-radius: 35px;
+    font-weight: 600;
+    animation: heartBeat 1.5s infinite;
+    cursor: pointer;
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+#typewriter-text { 
+    line-height: 1.7; 
+    font-style: italic; 
+    font-size: 1.1rem; 
+    max-width: 600px;
+    min-height: 120px; /* Garante espaço para o texto crescer */
+}
+
+.hidden { display: none; }

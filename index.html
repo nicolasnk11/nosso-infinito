@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Meu Amor ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="progress-bar"></div>
+
+    <button id="theme-toggle" title="Trocar Tema">🌙</button>
+
+    <section id="hero">
+        <h1 class="title" data-aos="fade-up">Cada segundo com você...</h1>
+        <div id="timer" data-aos="fade-up" data-aos-delay="200">
+            <div class="time-block"><span id="days">00</span><p>dias</p></div>
+            <div class="time-block"><span id="hours">00</span><p>horas</p></div>
+            <div class="time-block"><span id="minutes">00</span><p>min</p></div>
+            <div class="time-block"><span id="seconds">00</span><p>seg</p></div>
+        </div>
+        <p class="subtitle" data-aos="fade-up" data-aos-delay="400">...é o meu momento favorito.</p>
+    </section>
+
+    <section id="gallery">
+        <h2 class="title" data-aos="fade-in">Nossos Melhores Momentos</h2>
+        <div class="photo-slider" data-aos="fade-left">
+            <div class="photo-card"><img src="assets/foto1.jpg" alt="1"><p>Onde tudo começou ✨</p></div>
+            <div class="photo-card"><img src="assets/foto2.jpg" alt="2"><p>Nosso primeiro "encontro"</p></div>
+            <div class="photo-card"><img src="assets/foto3.jpg" alt="3"><p>Aquele sorriso...</p></div>
+            <div class="photo-card"><img src="assets/foto4.jpg" alt="4"><p>Momentos inesquecíveis</p></div>
+            <div class="photo-card"><img src="assets/foto5.jpg" alt="5"><p>Cada detalhe importa</p></div>
+            <div class="photo-card"><img src="assets/foto6.jpg" alt="6"><p>Cumplicidade</p></div>
+            <div class="photo-card"><img src="assets/foto7.jpg" alt="7"><p>Nossas aventuras</p></div>
+            <div class="photo-card"><img src="assets/foto8.jpg" alt="8"><p>O melhor lugar do mundo</p></div>
+            <div class="photo-card"><img src="assets/foto9.jpg" alt="9"><p>Sempre juntos</p></div>
+            <div class="photo-card"><img src="assets/foto10.jpg" alt="10"><p>Meu porto seguro</p></div>
+            <div class="photo-card"><img src="assets/foto11.jpg" alt="11"><p>Pra todo o sempre</p></div>
+        </div>
+    </section>
+
+    <section id="map-section" data-aos="fade-up">
+        <h2 class="title">Onde o mundo parou...</h2>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3981.025680193156!2d-38.46571552528766!3d-3.875522496098317!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7c74db711fca630d%3A0xdbb3a987c9cdc745!2sIgreja%20Comunidade%20das%20Na%C3%A7%C3%B5es%20%7C%20Eus%C3%A9bio!5e0!3m2!1spt-BR!2sbr!4v1708990000000!5m2!1spt-BR!2sbr" width="100%" height="300" style="border:0; border-radius: 20px;" allowfullscreen="" loading="lazy"></iframe>
+            <div class="map-details">
+                <p>📍 Igreja Comunidade das Nações, Eusébio</p>
+                <p class="coords">3° 52' 31.9" S, 38° 27' 47.4" W</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="reasons-section">
+        <div class="reasons-card" data-aos="zoom-in">
+            <h2 class="title">Por que te amo hoje?</h2>
+            <p id="reason-text">Clique no botão para descobrir...</p>
+            <button id="new-reason-btn">Abrir o pote 🍯</button>
+        </div>
+    </section>
+
+    <section id="music-section">
+        <div class="music-card" data-aos="zoom-in">
+            <h2 class="title">Nossa Música</h2>
+            <button id="reveal-music">Descobrir</button>
+            <div id="spotify-wrapper" class="hidden"></div>
+        </div>
+    </section>
+
+    <section id="declaration">
+        <div class="content" data-aos="fade-up">
+            <h2 class="title">Para você...</h2>
+            <p id="typewriter-text"></p>
+            <button id="heart-btn">Com amor, Nicolas ❤️</button>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+    <script>AOS.init({ duration: 1000, once: true });</script>
+</body>
+</html>
